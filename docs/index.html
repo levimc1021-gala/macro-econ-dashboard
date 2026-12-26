@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Macro" />
+  <meta name="theme-color" content="#090f1d" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Macro Pulse</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #090f1d;
+      --card: #131e36;
+      --border: rgba(148, 163, 184, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --up: #22c55e;
+      --down: #f43f5e;
+      --accent: #38bdf8;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 8px 8px 22px;
+    }
+    .app { width: 100%; max-width: 460px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 2px 8px;
+    }
+    .title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--up);
+      box-shadow: 0 0 8px var(--up);
+    }
+    .badge {
+      font-size: 0.64rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      white-space: nowrap;
+    }
+    .badge.warn {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 8px;
+    }
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 0;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--card); color: var(--text); }
+    .view { display: none; }
+    .view.active { display: block; }
+    .sec {
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 8px 2px 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 6px 4px;
+      min-width: 0;
+    }
+    .t-name {
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .t-val {
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .t-chg {
+      font-size: 0.61rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+    .spark { height: 18px; margin-top: 2px; position: relative; }
+    .ystrip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      margin-bottom: 7px;
+    }
+    .ybox {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 1px;
+      text-align: center;
+    }
+    .yt { font-size: 0.56rem; color: var(--muted); }
+    .yv { font-size: 0.68rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 1px 0; }
+    .yc { font-size: 0.54rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+    }
+    .p-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .pill {
+      font-size: 0.58rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(34,197,94,0.16);
+      color: var(--up);
+    }
+    .stack-chart { height: 135px; position: relative; margin-top: 4px; }
+    .detail-chart { height: 220px; position: relative; margin-top: 8px; }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.64rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .meta-row strong { color: var(--text); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 5px 4px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    th:first-child, td:first-child { text-align: left; color: var(--muted); }
+    .foot {
+      text-align: center;
+      font-size: 0.58rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title"><span class="dot"></span>Macro Pulse</div>
+      <span class="badge">更新 2026-12-26 14:32 HKT</span>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showView('all', this)">總覽</button>
+      <button class="tab" onclick="showView('curve', this)">Yield Curve</button>
+      <button class="tab" onclick="showView('baa', this)">Baa 息差</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div id="view-all" class="view active">
+      <div id="market-sections"></div>
+
+      <div class="sec">
+        <span>US Treasury Yield (下排: 1M 變動 bps)</span>
+        <span id="curve-date"></span>
+      </div>
+      <div class="ystrip" id="ystrip"></div>
+
+      <!-- TWO YIELD CHARTS IN SEPARATE FULL-WIDTH ROWS -->
+      <div class="panel">
+        <div class="p-head">
+          <span>US Treasury Yield Curve — 最新 vs 1M 前</span>
+          <span class="pill" id="curve-pill"></span>
+        </div>
+        <div class="meta-row">
+          <span id="curve-dates-row"></span>
+          <strong id="curve-spreads-row"></strong>
+        </div>
+        <div class="stack-chart"><canvas id="curveMini"></canvas></div>
+      </div>
+
+      <div class="panel">
+        <div class="p-head">
+          <span>Moody's Baa − 10Y UST (過去 1 個月)</span>
+          <span id="baa-1m-chg" style="font-size:0.64rem;font-weight:700;"></span>
+        </div>
+        <div class="meta-row">
+          <span id="baa-date-short"></span>
+          <strong id="baa-latest"></strong>
+        </div>
+        <div class="stack-chart"><canvas id="baaMini"></canvas></div>
+      </div>
+
+      <div class="foot" id="foot-note"></div>
+    </div>
+
+    <!-- YIELD CURVE DETAIL -->
+    <div id="view-curve" class="view">
+      <div class="panel">
+        <div class="p-head">
+          <span>US Treasury Curve: 最新 vs 1 個月前</span>
+          <span class="pill" id="curve-pill-d"></span>
+        </div>
+        <div class="meta-row">
+          <span id="curve-compare-dates"></span>
+          <strong id="curve-spreads-d"></strong>
+        </div>
+        <div class="detail-chart"><canvas id="curveDetail"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="p-head"><span>各年期 1 個月變動明細</span></div>
+        <table id="curve-table">
+          <thead><tr><th>Tenor</th><th>最新</th><th>1M 前</th><th>變動</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BAA10Y DETAIL -->
+    <div id="view-baa" class="view">
+      <div class="panel">
+        <div class="p-head">
+          <span>Moody's Baa − 10Y UST (過去 1 個月)</span>
+          <span style="font-size:0.62rem;color:#f59e0b;">FRED BAA10Y (T-1)</span>
+        </div>
+        <div class="meta-row">
+          <span id="baa-range"></span>
+          <strong id="baa-detail-kpi"></strong>
+        </div>
+        <div class="detail-chart"><canvas id="baaDetail"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="meta-row"><span>最新息差</span><strong id="baa-latest-d"></strong></div>
+        <div class="meta-row"><span>1 個月前</span><strong id="baa-past-d"></strong></div>
+        <div class="meta-row"><span>過去 1 個月變動</span><strong id="baa-chg-d"></strong></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"groups": [{"group": "Equities / Vol / Assets", "items": [{"name": "S&P 500", "symbol": "^GSPC", "display": "7,431", "latest": 7431.0, "chg_pct": 0.71, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [7222.54, 7257.08, 7258.07, 7046.57, 7066.17, 6984.58, 6893.46, 6974.08, 7196.6, 7301.33, 7349.16, 7318.07, 7378.44, 7430.93]}, {"name": "Nasdaq", "symbol": "^IXIC", "display": "25,187", "latest": 25187.0, "chg_pct": 0.63, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [23826.04, 24026.11, 24063.38, 23334.34, 23587.96, 23308.75, 23106.43, 23448.5, 24420.18, 24888.18, 25017.28, 24745.98, 25028.96, 25187.15]}, {"name": "Nasdaq Fut", "symbol": "NQ=F", "display": "28,272", "latest": 28272.0, "chg_pct": 0.46, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [26490.75, 26713.0, 26884.25, 26015.0, 26322.5, 25987.25, 25748.5, 26249.0, 27385.75, 27370.68, 28177.5, 27814.5, 28142.5, 28272.5]}, {"name": "DOW", "symbol": "^DJI", "display": "50,539", "latest": 50539.0, "chg_pct": 0.86, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [50420.61, 50738.8, 50735.17, 49148.59, 48993.88, 48499.55, 47713.51, 47916.42, 48973.79, 49574.63, 49799.83, 49781.23, 50106.46, 50539.15]}, {"name": "HSI", "symbol": "^HSI", "display": "22,697", "latest": 22697.0, "chg_pct": 0.46, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [22351.86, 22552.78, 22443.29, 22424.43, 22227.41, 22332.37, 22126.36, 21956.81, 21872.67, 22006.64, 22214.8, 22230.68, 22593.49, 22697.41]}, {"name": "Nikkei 225", "symbol": "^N225", "display": "60,245", "latest": 60245.0, "chg_pct": -0.61, "date": "12-25", "dates": ["12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-25"], "values": [60012.33, 59354.99, 59814.04, 57564.61, 58683.56, 58198.21, 58033.11, 59765.96, 60482.35, 61438.76, 61013.6, 60196.63, 60615.39, 60245.04]}, {"name": "VIX", "symbol": "^VIX", "display": "14.82", "latest": 14.82, "chg_pct": -5.48, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [23.26, 21.83, 20.73, 26.23, 23.25, 24.61, 25.4, 23.77, 20.38, 17.39, 17.0, 17.35, 15.68, 14.82]}, {"name": "Gold", "symbol": "GC=F", "display": "3,646.7", "latest": 3646.7, "chg_pct": 0.78, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [3784.8, 3797.1, 3801.8, 3745.8, 3743.7, 3689.6, 3738.1, 3638.8, 3734.6, 3677.9, 3635.9, 3607.3, 3618.6, 3646.7]}, {"name": "Oil (WTI)", "symbol": "CL=F", "display": "80.93", "latest": 80.93, "chg_pct": -0.44, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [81.59, 82.29, 82.01, 81.91, 77.2, 77.52, 76.08, 78.34, 81.51, 81.25, 81.94, 84.34, 81.29, 80.93]}, {"name": "BTC", "symbol": "BTC-USD", "display": "48,935", "latest": 48935.0, "chg_pct": -0.51, "date": "12-26", "dates": ["12-12", "12-13", "12-14", "12-15", "12-16", "12-17", "12-18", "12-19", "12-20", "12-21", "12-22", "12-23", "12-24", "12-26"], "values": [47602.06, 47585.77, 45696.64, 44234.39, 43988.54, 44772.54, 45702.83, 47046.84, 46406.33, 44984.32, 47983.52, 46998.79, 49187.5, 48935.42]}]}, {"group": "FX", "items": [{"name": "DXY", "symbol": "DX-Y.NYB", "display": "106.06", "latest": 106.06, "chg_pct": -0.29, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [104.64, 104.74, 104.65, 105.67, 105.51, 105.92, 105.72, 106.62, 106.05, 106.29, 106.16, 106.11, 106.37, 106.06]}, {"name": "EUR/USD", "symbol": "EURUSD=X", "display": "1.0675", "latest": 1.0675, "chg_pct": -0.26, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [1.0822, 1.0871, 1.0866, 1.0892, 1.0762, 1.0785, 1.0743, 1.076, 1.0672, 1.0731, 1.0681, 1.0707, 1.0703, 1.0675]}, {"name": "USD/JPY", "symbol": "JPY=X", "display": "161.81", "latest": 161.81, "chg_pct": 0.12, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [160.74, 160.33, 160.73, 161.09, 161.56, 161.41, 161.76, 161.79, 162.14, 161.5, 161.69, 161.69, 161.61, 161.81]}, {"name": "USD/HKD", "symbol": "HKD=X", "display": "7.8377", "latest": 7.8377, "chg_pct": 0.02, "date": "12-26", "dates": ["12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-26"], "values": [7.8345, 7.8311, 7.8271, 7.833, 7.8303, 7.8331, 7.8344, 7.834, 7.8342, 7.8344, 7.8306, 7.8338, 7.8361, 7.8377]}, {"name": "USD/CNY", "symbol": "CNY=X", "display": "6.6803", "latest": 6.6803, "chg_pct": -0.37, "date": "12-26", "dates": ["12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-26"], "values": [6.6661, 6.6743, 6.6739, 6.6781, 6.6781, 6.6781, 6.7004, 6.711, 6.7052, 6.7052, 6.7052, 6.7052, 6.7052, 6.6803]}, {"name": "CNH/HKD", "symbol": "HKD=X/CNH=X", "display": "1.1733", "latest": 1.1733, "chg_pct": 0.39, "date": "12-26", "dates": ["12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-26"], "values": [1.1753, 1.1733, 1.1728, 1.1729, 1.1725, 1.173, 1.1692, 1.1673, 1.1684, 1.1684, 1.1678, 1.1683, 1.1687, 1.1733]}]}], "curve": {"labels": ["3M", "6M", "1Y", "2Y", "5Y", "10Y", "30Y"], "latest": [4.46, 4.66, 4.77, 4.85, 4.86, 5.04, 5.43], "month_ago": [4.36, 4.46, 4.59, 4.63, 4.69, 4.91, 5.3], "chg_1m_bps": [10, 20, 18, 22, 17, 13, 13], "latest_date": "2026-12-24", "past_date": "2026-11-24", "spread_10_2_bps": 19, "spread_10_3m_bps": 58, "shape": "Normal"}, "baa": {"latest": 1.58, "month_ago": 1.59, "chg_1d_bps": 0, "chg_1m_bps": -1, "latest_date": "2026-12-23", "past_date": "2026-11-23", "dates": ["11-23", "11-24", "11-25", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23"], "values": [1.59, 1.61, 1.63, 1.56, 1.58, 1.56, 1.55, 1.52, 1.56, 1.56, 1.55, 1.57, 1.56, 1.6, 1.62, 1.65, 1.65, 1.59, 1.57, 1.56, 1.58, 1.58]}, "updated": "2026-12-26 14:32 HKT", "is_preview": false};
+
+    function showView(id, btn) {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('view-' + id).classList.add('active');
+    }
+
+    function bpsTxt(v) {
+      return (v >= 0 ? '+' : '') + v + ' bps';
+    }
+
+    const mRoot = document.getElementById('market-sections');
+    let sparkIdx = 0;
+    DATA.groups.forEach(g => {
+      const sec = document.createElement('div');
+      sec.className = 'sec';
+      sec.innerHTML = `<span>${g.group}</span><span>日變動</span>`;
+      mRoot.appendChild(sec);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid3';
+      g.items.forEach(item => {
+        const up = item.chg_pct >= 0;
+        const tile = document.createElement('div');
+        tile.className = 'tile';
+        const cid = `sp-${sparkIdx++}`;
+        tile.innerHTML = `
+          <div class="t-name">${item.name}</div>
+          <div class="t-val">${item.display}</div>
+          <div class="t-chg ${up ? 'up' : 'down'}">${up ? '+' : ''}${item.chg_pct.toFixed(2)}%</div>
+          <div class="spark"><canvas id="${cid}"></canvas></div>
+        `;
+        grid.appendChild(tile);
+
+        requestAnimationFrame(() => {
+          new Chart(document.getElementById(cid), {
+            type: 'line',
+            data: {
+              labels: item.dates,
+              datasets: [{
+                data: item.values,
+                borderColor: up ? '#22c55e' : '#f43f5e',
+                borderWidth: 1.5,
+                pointRadius: 0,
+                tension: 0.28
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              animation: false,
+              plugins: { legend: { display: false }, tooltip: { enabled: false } },
+              scales: { x: { display: false }, y: { display: false } }
+            }
+          });
+        });
+      });
+      mRoot.appendChild(grid);
+    });
+
+    const c = DATA.curve;
+    document.getElementById('curve-date').textContent = c.latest_date.slice(5);
+    const ystrip = document.getElementById('ystrip');
+    c.labels.forEach((label, i) => {
+      const chg = c.chg_1m_bps[i];
+      const box = document.createElement('div');
+      box.className = 'ybox';
+      box.innerHTML = `
+        <div class="yt">${label}</div>
+        <div class="yv">${c.latest[i].toFixed(2)}</div>
+        <div class="yc ${chg >= 0 ? 'up' : 'down'}">${chg >= 0 ? '+' : ''}${chg}</div>
+      `;
+      ystrip.appendChild(box);
+    });
+
+    document.getElementById('curve-pill').textContent = c.shape;
+    document.getElementById('curve-pill-d').textContent = c.shape;
+    const spreadText = `10-2Y: ${bpsTxt(c.spread_10_2_bps)} | 10-3M: ${bpsTxt(c.spread_10_3m_bps)}`;
+    document.getElementById('curve-dates-row').textContent = `${c.latest_date} vs ${c.past_date}`;
+    document.getElementById('curve-spreads-row').textContent = spreadText;
+    document.getElementById('curve-compare-dates').textContent = `${c.latest_date} vs ${c.past_date}`;
+    document.getElementById('curve-spreads-d').textContent = spreadText;
+
+    const tbody = document.querySelector('#curve-table tbody');
+    c.labels.forEach((l, i) => {
+      const chg = c.chg_1m_bps[i];
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>US ${l}</td>
+        <td>${c.latest[i].toFixed(2)}%</td>
+        <td>${c.month_ago[i].toFixed(2)}%</td>
+        <td class="${chg >= 0 ? 'up' : 'down'}">${bpsTxt(chg)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    const b = DATA.baa;
+    const bChgEl = document.getElementById('baa-1m-chg');
+    bChgEl.textContent = `1M ${bpsTxt(b.chg_1m_bps)}`;
+    bChgEl.className = b.chg_1m_bps >= 0 ? 'down' : 'up';
+    document.getElementById('baa-date-short').textContent = `${b.past_date} → ${b.latest_date} (T-1)`;
+    document.getElementById('baa-latest').textContent = `最新 ${b.latest.toFixed(2)}%`;
+    document.getElementById('baa-range').textContent = `${b.past_date} → ${b.latest_date}`;
+    document.getElementById('baa-detail-kpi').textContent = bpsTxt(b.chg_1m_bps);
+    document.getElementById('baa-latest-d').textContent = `${b.latest.toFixed(2)}%`;
+    document.getElementById('baa-past-d').textContent = `${b.month_ago.toFixed(2)}%`;
+    document.getElementById('baa-chg-d').textContent = bpsTxt(b.chg_1m_bps);
+    document.getElementById('foot-note').textContent = DATA.is_preview
+      ? '預覽說明：美債曲線為 2026-12-21 財政部實數；其餘指標為版面示意數據'
+      : '數據：yfinance · U.S. Treasury XML · FRED BAA10Y (T-1)';
+
+    const curveDatasets = [
+      { label: `最新 (${c.latest_date.slice(5)})`, data: c.latest, borderColor: '#38bdf8', borderWidth: 2.2, pointRadius: 2.5, tension: 0.22 },
+      { label: `1M 前 (${c.past_date.slice(5)})`, data: c.month_ago, borderColor: '#64748b', borderDash: [4, 4], borderWidth: 1.8, pointRadius: 2, tension: 0.22 },
+    ];
+    new Chart(document.getElementById('curveMini'), {
+      type: 'line',
+      data: { labels: c.labels, datasets: curveDatasets },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { labels: { color: '#cbd5e1', boxWidth: 10, font: { size: 9 } } } },
+        scales: {
+          x: { ticks: { color: '#94a3b8', font: { size: 9 } }, grid: { color: 'rgba(148,163,184,0.06)' } },
+          y: { ticks: { color: '#94a3b8', font: { size: 9 }, callback: v => v.toFixed(1) + '%' }, grid: { color: 'rgba(148,163,184,0.08)' } }
+        }
+      }
+    });
+    new Chart(document.getElementById('curveDetail'), {
+      type: 'line',
+      data: { labels: c.labels, datasets: curveDatasets },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { labels: { color: '#cbd5e1', boxWidth: 12 } } },
+        scales: {
+          x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
+          y: { ticks: { color: '#94a3b8', callback: v => v.toFixed(1) + '%' }, grid: { color: 'rgba(148,163,184,0.08)' } }
+        }
+      }
+    });
+
+    const baaDataset = [{
+      label: 'BAA10Y (%)',
+      data: b.values,
+      borderColor: '#f59e0b',
+      backgroundColor: 'rgba(245,158,11,0.12)',
+      fill: true,
+      borderWidth: 2,
+      pointRadius: 1.5,
+      tension: 0.25
+    }];
+    new Chart(document.getElementById('baaMini'), {
+      type: 'line',
+      data: { labels: b.dates, datasets: baaDataset },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#94a3b8', font: { size: 8 }, maxTicksLimit: 5 }, grid: { color: 'rgba(148,163,184,0.06)' } },
+          y: { ticks: { color: '#94a3b8', font: { size: 9 }, callback: v => v.toFixed(2) + '%' }, grid: { color: 'rgba(148,163,184,0.08)' } }
+        }
+      }
+    });
+    new Chart(document.getElementById('baaDetail'), {
+      type: 'line',
+      data: { labels: b.dates, datasets: baaDataset },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#94a3b8', maxTicksLimit: 6 }, grid: { color: 'rgba(148,163,184,0.08)' } },
+          y: { ticks: { color: '#94a3b8', callback: v => v.toFixed(2) + '%' }, grid: { color: 'rgba(148,163,184,0.08)' } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
