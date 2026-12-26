@@ -23,6 +23,7 @@
       --down: #f43f5e;
       --accent: #38bdf8;
       --amber: #f59e0b;
+      --teal: #2dd4bf;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -32,9 +33,10 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", sans-serif;
       display: flex;
       justify-content: center;
-      padding: 8px 8px 22px;
+      padding: 8px 8px 24px;
+      font-size: 15px;
     }
-    .app { width: 100%; max-width: 460px; }
+    .app { width: 100%; max-width: 480px; }
     header {
       display: flex;
       justify-content: space-between;
@@ -42,7 +44,7 @@
       padding: 4px 2px 8px;
     }
     .title {
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       display: flex;
@@ -50,13 +52,13 @@
       gap: 6px;
     }
     .dot {
-      width: 7px; height: 7px; border-radius: 50%;
+      width: 8px; height: 8px; border-radius: 50%;
       background: var(--up);
       box-shadow: 0 0 8px var(--up);
     }
     .badge {
-      font-size: 0.64rem;
-      padding: 3px 8px;
+      font-size: 0.72rem;
+      padding: 3px 9px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.12);
       color: var(--accent);
@@ -76,15 +78,15 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 3px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
     .tab {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 0.72rem;
+      font-size: 0.80rem;
       font-weight: 600;
-      padding: 5px 0;
+      padding: 6px 0;
       border-radius: 7px;
       cursor: pointer;
     }
@@ -92,12 +94,12 @@
     .view { display: none; }
     .view.active { display: block; }
     .sec {
-      font-size: 0.62rem;
+      font-size: 0.70rem;
       font-weight: 600;
       color: var(--muted);
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin: 8px 2px 4px;
+      margin: 9px 2px 5px;
       display: flex;
       justify-content: space-between;
     }
@@ -110,11 +112,11 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 6px 6px 4px;
+      padding: 7px 6px 5px;
       min-width: 0;
     }
     .t-name {
-      font-size: 0.62rem;
+      font-size: 0.70rem;
       font-weight: 600;
       color: #cbd5e1;
       white-space: nowrap;
@@ -122,7 +124,7 @@
       text-overflow: ellipsis;
     }
     .t-val {
-      font-size: 0.84rem;
+      font-size: 0.90rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       margin-top: 2px;
@@ -131,59 +133,69 @@
       text-overflow: ellipsis;
     }
     .t-chg {
-      font-size: 0.61rem;
+      font-size: 0.68rem;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .t-subchg {
+      font-size: 0.64rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.9;
       white-space: nowrap;
     }
     .up { color: var(--up); }
     .down { color: var(--down); }
-    .spark { height: 18px; margin-top: 2px; position: relative; }
+    .spark { height: 20px; margin-top: 3px; position: relative; }
     .ystrip {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 3px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
     .ybox {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 4px 1px;
+      padding: 5px 1px;
       text-align: center;
     }
-    .yt { font-size: 0.56rem; color: var(--muted); }
-    .yv { font-size: 0.68rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 1px 0; }
-    .yc { font-size: 0.54rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .yt { font-size: 0.64rem; color: var(--muted); }
+    .yv { font-size: 0.76rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 1px 0; }
+    .yc { font-size: 0.62rem; font-weight: 600; font-variant-numeric: tabular-nums; }
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 9px 10px;
-      margin-bottom: 8px;
+      padding: 10px 10px;
+      margin-bottom: 9px;
     }
     .p-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.72rem;
+      font-size: 0.80rem;
       font-weight: 600;
       margin-bottom: 4px;
     }
     .pill {
-      font-size: 0.58rem;
+      font-size: 0.65rem;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 4px;
       background: rgba(34,197,94,0.16);
       color: var(--up);
     }
-    .stack-chart { height: 135px; position: relative; margin-top: 4px; }
-    .detail-chart { height: 220px; position: relative; margin-top: 8px; }
+    .stack-chart { height: 145px; position: relative; margin-top: 5px; }
+    .detail-chart { height: 230px; position: relative; margin-top: 8px; }
     .meta-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.64rem;
+      font-size: 0.72rem;
       color: var(--muted);
       margin-top: 4px;
       font-variant-numeric: tabular-nums;
@@ -192,19 +204,19 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.72rem;
+      font-size: 0.80rem;
       margin-top: 6px;
       font-variant-numeric: tabular-nums;
     }
     th, td {
-      padding: 5px 4px;
+      padding: 6px 4px;
       border-bottom: 1px solid var(--border);
       text-align: right;
     }
     th:first-child, td:first-child { text-align: left; color: var(--muted); }
     .foot {
       text-align: center;
-      font-size: 0.58rem;
+      font-size: 0.66rem;
       color: var(--muted);
       margin-top: 6px;
     }
@@ -214,7 +226,7 @@
   <div class="app">
     <header>
       <div class="title"><span class="dot"></span>Macro Pulse</div>
-      <span class="badge">更新 2026-12-26 17:13 HKT</span>
+      <span class="badge">更新 2026-12-26 17:22 HKT</span>
     </header>
 
     <div class="tabs">
@@ -233,7 +245,7 @@
       </div>
       <div class="ystrip" id="ystrip"></div>
 
-      <!-- TWO YIELD CHARTS IN SEPARATE FULL-WIDTH ROWS -->
+      <!-- 1) Yield Curve Chart -->
       <div class="panel">
         <div class="p-head">
           <span>US Treasury Yield Curve — 最新 vs 1M 前</span>
@@ -246,10 +258,24 @@
         <div class="stack-chart"><canvas id="curveMini"></canvas></div>
       </div>
 
+      <!-- 2) NEW: 10Y Yield 1-Month Change Chart -->
+      <div class="panel">
+        <div class="p-head">
+          <span>US 10Y Yield (過去 1 個月走勢)</span>
+          <span id="y10-1m-chg" style="font-size:0.72rem;font-weight:700;"></span>
+        </div>
+        <div class="meta-row">
+          <span id="y10-date-range"></span>
+          <strong id="y10-latest"></strong>
+        </div>
+        <div class="stack-chart"><canvas id="y10Chart"></canvas></div>
+      </div>
+
+      <!-- 3) BAA10Y Chart -->
       <div class="panel">
         <div class="p-head">
           <span>Moody's Baa − 10Y UST (過去 1 個月)</span>
-          <span id="baa-1m-chg" style="font-size:0.64rem;font-weight:700;"></span>
+          <span id="baa-1m-chg" style="font-size:0.72rem;font-weight:700;"></span>
         </div>
         <div class="meta-row">
           <span id="baa-date-short"></span>
@@ -288,7 +314,7 @@
       <div class="panel">
         <div class="p-head">
           <span>Moody's Baa − 10Y UST (過去 1 個月)</span>
-          <span style="font-size:0.62rem;color:#f59e0b;">FRED BAA10Y (T-1)</span>
+          <span style="font-size:0.68rem;color:#f59e0b;">FRED BAA10Y (T-1)</span>
         </div>
         <div class="meta-row">
           <span id="baa-range"></span>
@@ -305,7 +331,7 @@
   </div>
 
   <script>
-    const DATA = {"groups": [{"group": "Equities / Vol / Assets", "items": [{"name": "S&P 500", "symbol": "^GSPC", "display": "7,431", "latest": 7431.0, "chg_pct": 0.71, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [7222.54, 7257.08, 7258.07, 7046.57, 7066.17, 6984.58, 6893.46, 6974.08, 7196.6, 7301.33, 7349.16, 7318.07, 7378.44, 7430.93]}, {"name": "Nasdaq", "symbol": "^IXIC", "display": "25,187", "latest": 25187.0, "chg_pct": 0.63, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [23826.04, 24026.11, 24063.38, 23334.34, 23587.96, 23308.75, 23106.43, 23448.5, 24420.18, 24888.18, 25017.28, 24745.98, 25028.96, 25187.15]}, {"name": "Nasdaq Fut", "symbol": "NQ=F", "display": "28,272", "latest": 28272.0, "chg_pct": 0.46, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [26490.75, 26713.0, 26884.25, 26015.0, 26322.5, 25987.25, 25748.5, 26249.0, 27385.75, 27370.68, 28177.5, 27814.5, 28142.5, 28272.5]}, {"name": "DOW", "symbol": "^DJI", "display": "50,539", "latest": 50539.0, "chg_pct": 0.86, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [50420.61, 50738.8, 50735.17, 49148.59, 48993.88, 48499.55, 47713.51, 47916.42, 48973.79, 49574.63, 49799.83, 49781.23, 50106.46, 50539.15]}, {"name": "HSI", "symbol": "^HSI", "display": "22,697", "latest": 22697.0, "chg_pct": 0.46, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [22351.86, 22552.78, 22443.29, 22424.43, 22227.41, 22332.37, 22126.36, 21956.81, 21872.67, 22006.64, 22214.8, 22230.68, 22593.49, 22697.41]}, {"name": "Nikkei 225", "symbol": "^N225", "display": "60,245", "latest": 60245.0, "chg_pct": -0.61, "date": "12-25", "dates": ["12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-25"], "values": [60012.33, 59354.99, 59814.04, 57564.61, 58683.56, 58198.21, 58033.11, 59765.96, 60482.35, 61438.76, 61013.6, 60196.63, 60615.39, 60245.04]}, {"name": "VIX", "symbol": "^VIX", "display": "14.82", "latest": 14.82, "chg_pct": -5.48, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [23.26, 21.83, 20.73, 26.23, 23.25, 24.61, 25.4, 23.77, 20.38, 17.39, 17.0, 17.35, 15.68, 14.82]}, {"name": "Gold", "symbol": "GC=F", "display": "3,646.7", "latest": 3646.7, "chg_pct": 0.78, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [3784.8, 3797.1, 3801.8, 3745.8, 3743.7, 3689.6, 3738.1, 3638.8, 3734.6, 3677.9, 3635.9, 3607.3, 3618.6, 3646.7]}, {"name": "Oil (WTI)", "symbol": "CL=F", "display": "80.93", "latest": 80.93, "chg_pct": -0.44, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [81.59, 82.29, 82.01, 81.91, 77.2, 77.52, 76.08, 78.34, 81.51, 81.25, 81.94, 84.34, 81.29, 80.93]}, {"name": "BTC", "symbol": "BTC-USD", "display": "49,150", "latest": 49150.0, "chg_pct": -1.42, "date": "12-26", "dates": ["12-13", "12-14", "12-15", "12-16", "12-17", "12-18", "12-19", "12-20", "12-21", "12-22", "12-23", "12-24", "12-25", "12-26"], "values": [47585.77, 45696.64, 44234.39, 43988.54, 44772.54, 45702.83, 47046.84, 46406.33, 44984.32, 47983.52, 46998.79, 49187.5, 49856.13, 49149.54]}]}, {"group": "FX", "items": [{"name": "DXY", "symbol": "DX-Y.NYB", "display": "106.06", "latest": 106.06, "chg_pct": -0.29, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [104.64, 104.74, 104.65, 105.67, 105.51, 105.92, 105.72, 106.62, 106.05, 106.29, 106.16, 106.11, 106.37, 106.06]}, {"name": "EUR/USD", "symbol": "EURUSD=X", "display": "1.0675", "latest": 1.0675, "chg_pct": -0.26, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [1.0822, 1.0871, 1.0866, 1.0892, 1.0762, 1.0785, 1.0743, 1.076, 1.0672, 1.0731, 1.0681, 1.0707, 1.0703, 1.0675]}, {"name": "USD/JPY", "symbol": "JPY=X", "display": "161.81", "latest": 161.81, "chg_pct": 0.12, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [160.74, 160.33, 160.73, 161.09, 161.56, 161.41, 161.76, 161.79, 162.14, 161.5, 161.69, 161.69, 161.61, 161.81]}, {"name": "USD/HKD", "symbol": "HKD=X", "display": "7.8377", "latest": 7.8377, "chg_pct": 0.02, "date": "12-26", "dates": ["12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-26"], "values": [7.8345, 7.8311, 7.8271, 7.833, 7.8303, 7.8331, 7.8344, 7.834, 7.8342, 7.8344, 7.8306, 7.8338, 7.8361, 7.8377]}, {"name": "USD/CNY", "symbol": "CNY=X", "display": "6.6803", "latest": 6.6803, "chg_pct": -0.37, "date": "12-26", "dates": ["12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-26"], "values": [6.6661, 6.6743, 6.6739, 6.6781, 6.6781, 6.6781, 6.7004, 6.711, 6.7052, 6.7052, 6.7052, 6.7052, 6.7052, 6.6803]}, {"name": "CNH/HKD", "symbol": "HKD=X/CNH=X", "display": "1.1733", "latest": 1.1733, "chg_pct": 0.39, "date": "12-26", "dates": ["12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-26"], "values": [1.1753, 1.1733, 1.1728, 1.1729, 1.1725, 1.173, 1.1692, 1.1673, 1.1684, 1.1684, 1.1678, 1.1683, 1.1687, 1.1733]}]}], "curve": {"labels": ["3M", "6M", "1Y", "2Y", "5Y", "10Y", "30Y"], "latest": [4.46, 4.66, 4.77, 4.85, 4.86, 5.04, 5.43], "month_ago": [4.36, 4.46, 4.59, 4.63, 4.69, 4.91, 5.3], "chg_1m_bps": [10, 20, 18, 22, 17, 13, 13], "latest_date": "2026-12-24", "past_date": "2026-11-24", "spread_10_2_bps": 19, "spread_10_3m_bps": 58, "shape": "Normal"}, "baa": {"latest": 1.58, "month_ago": 1.59, "chg_1d_bps": 0, "chg_1m_bps": -1, "latest_date": "2026-12-23", "past_date": "2026-11-23", "dates": ["11-23", "11-24", "11-25", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23"], "values": [1.59, 1.61, 1.63, 1.56, 1.58, 1.56, 1.55, 1.52, 1.56, 1.56, 1.55, 1.57, 1.56, 1.6, 1.62, 1.65, 1.65, 1.59, 1.57, 1.56, 1.58, 1.58]}, "updated": "2026-12-26 17:13 HKT", "is_preview": false};
+    const DATA = {"groups": [{"group": "Equities / Vol / Assets", "items": [{"name": "DOW", "symbol": "^DJI", "display": "50,539", "chg_abs_str": "+433", "latest": 50539.0, "chg_pct": 0.86, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [50420.61, 50738.8, 50735.17, 49148.59, 48993.88, 48499.55, 47713.51, 47916.42, 48973.79, 49574.63, 49799.83, 49781.23, 50106.46, 50539.15]}, {"name": "S&P 500", "symbol": "^GSPC", "display": "7,431", "chg_abs_str": "+52", "latest": 7431.0, "chg_pct": 0.71, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [7222.54, 7257.08, 7258.07, 7046.57, 7066.17, 6984.58, 6893.46, 6974.08, 7196.6, 7301.33, 7349.16, 7318.07, 7378.44, 7430.93]}, {"name": "Nasdaq", "symbol": "^IXIC", "display": "25,187", "chg_abs_str": "+158", "latest": 25187.0, "chg_pct": 0.63, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [23826.04, 24026.11, 24063.38, 23334.34, 23587.96, 23308.75, 23106.43, 23448.5, 24420.18, 24888.18, 25017.28, 24745.98, 25028.96, 25187.15]}, {"name": "NQ100 Fut", "symbol": "NQ=F", "display": "28,272", "chg_abs_str": "+130", "latest": 28272.0, "chg_pct": 0.46, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [26490.75, 26713.0, 26884.25, 26015.0, 26322.5, 25987.25, 25748.5, 26249.0, 27385.75, 27370.68, 28177.5, 27814.5, 28142.5, 28272.5]}, {"name": "HSI", "symbol": "^HSI", "display": "22,697", "chg_abs_str": "+104", "latest": 22697.0, "chg_pct": 0.46, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [22351.86, 22552.78, 22443.29, 22424.43, 22227.41, 22332.37, 22126.36, 21956.81, 21872.67, 22006.64, 22214.8, 22230.68, 22593.49, 22697.41]}, {"name": "SSE Comp", "symbol": "000001.SS", "display": "3,558", "chg_abs_str": "-26", "latest": 3558.0, "chg_pct": -0.73, "date": "12-25", "dates": ["12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-25"], "values": [3639.59, 3635.07, 3652.71, 3629.1, 3632.58, 3627.56, 3622.14, 3616.04, 3619.74, 3624.26, 3603.06, 3578.63, 3583.72, 3557.74]}, {"name": "Nikkei 225", "symbol": "^N225", "display": "60,245", "chg_abs_str": "-370", "latest": 60245.0, "chg_pct": -0.61, "date": "12-25", "dates": ["12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-25"], "values": [60012.33, 59354.99, 59814.04, 57564.61, 58683.56, 58198.21, 58033.11, 59765.96, 60482.35, 61438.76, 61013.6, 60196.63, 60615.39, 60245.04]}, {"name": "VIX", "symbol": "^VIX", "display": "14.82", "chg_abs_str": "-0.86", "latest": 14.82, "chg_pct": -5.48, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [23.26, 21.83, 20.73, 26.23, 23.25, 24.61, 25.4, 23.77, 20.38, 17.39, 17.0, 17.35, 15.68, 14.82]}, {"name": "Gold", "symbol": "GC=F", "display": "3,646.7", "chg_abs_str": "+28.1", "latest": 3646.7, "chg_pct": 0.78, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [3784.8, 3797.1, 3801.8, 3745.8, 3743.7, 3689.6, 3738.1, 3638.8, 3734.6, 3677.9, 3635.9, 3607.3, 3618.6, 3646.7]}, {"name": "Oil (WTI)", "symbol": "CL=F", "display": "80.93", "chg_abs_str": "-0.36", "latest": 80.93, "chg_pct": -0.44, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [81.59, 82.29, 82.01, 81.91, 77.2, 77.52, 76.08, 78.34, 81.51, 81.25, 81.94, 84.34, 81.29, 80.93]}, {"name": "BTC", "symbol": "BTC-USD", "display": "49,097", "chg_abs_str": "-759", "latest": 49097.0, "chg_pct": -1.52, "date": "12-26", "dates": ["12-13", "12-14", "12-15", "12-16", "12-17", "12-18", "12-19", "12-20", "12-21", "12-22", "12-23", "12-24", "12-25", "12-26"], "values": [47585.77, 45696.64, 44234.39, 43988.54, 44772.54, 45702.83, 47046.84, 46406.33, 44984.32, 47983.52, 46998.79, 49187.5, 49856.13, 49097.45]}, {"name": "ETH", "symbol": "ETH-USD", "display": "1,567", "chg_abs_str": "-20", "latest": 1567.0, "chg_pct": -1.29, "date": "12-26", "dates": ["12-13", "12-14", "12-15", "12-16", "12-17", "12-18", "12-19", "12-20", "12-21", "12-22", "12-23", "12-24", "12-25", "12-26"], "values": [1469.53, 1383.44, 1379.59, 1358.84, 1435.24, 1514.79, 1563.36, 1540.16, 1485.67, 1545.01, 1524.11, 1560.0, 1587.82, 1567.37]}]}, {"group": "FX", "items": [{"name": "DXY", "symbol": "DX-Y.NYB", "display": "106.06", "chg_abs_str": "-0.31", "latest": 106.06, "chg_pct": -0.29, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [104.64, 104.74, 104.65, 105.67, 105.51, 105.92, 105.72, 106.62, 106.05, 106.29, 106.16, 106.11, 106.37, 106.06]}, {"name": "EUR/USD", "symbol": "EURUSD=X", "display": "1.0675", "chg_abs_str": "-0.0028", "latest": 1.0675, "chg_pct": -0.26, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [1.0822, 1.0871, 1.0866, 1.0892, 1.0762, 1.0785, 1.0743, 1.076, 1.0672, 1.0731, 1.0681, 1.0707, 1.0703, 1.0675]}, {"name": "USD/JPY", "symbol": "JPY=X", "display": "161.81", "chg_abs_str": "+0.20", "latest": 161.81, "chg_pct": 0.12, "date": "12-24", "dates": ["12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [160.74, 160.33, 160.73, 161.09, 161.56, 161.41, 161.76, 161.79, 162.14, 161.5, 161.69, 161.69, 161.61, 161.81]}, {"name": "USD/HKD", "symbol": "HKD=X", "display": "7.8377", "chg_abs_str": "+0.0016", "latest": 7.8377, "chg_pct": 0.02, "date": "12-26", "dates": ["12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-26"], "values": [7.8345, 7.8311, 7.8271, 7.833, 7.8303, 7.8331, 7.8344, 7.834, 7.8342, 7.8344, 7.8306, 7.8338, 7.8361, 7.8377]}, {"name": "USD/CNY", "symbol": "CNY=X", "display": "6.6803", "chg_abs_str": "-0.0249", "latest": 6.6803, "chg_pct": -0.37, "date": "12-26", "dates": ["12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-26"], "values": [6.6661, 6.6743, 6.6739, 6.6781, 6.6781, 6.6781, 6.7004, 6.711, 6.7052, 6.7052, 6.7052, 6.7052, 6.7052, 6.6803]}, {"name": "HKD/CNH", "symbol": "CNH=X/HKD=X", "display": "0.8523", "chg_abs_str": "-0.0034", "latest": 0.8523, "chg_pct": -0.39, "date": "12-26", "dates": ["12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24", "12-26"], "values": [0.8509, 0.8523, 0.8527, 0.8526, 0.8529, 0.8525, 0.8553, 0.8567, 0.8559, 0.8559, 0.8563, 0.8559, 0.8557, 0.8523]}]}], "curve": {"labels": ["3M", "6M", "1Y", "2Y", "5Y", "10Y", "30Y"], "latest": [4.46, 4.66, 4.77, 4.85, 4.86, 5.04, 5.43], "month_ago": [4.36, 4.46, 4.59, 4.63, 4.69, 4.91, 5.3], "chg_1m_bps": [10, 20, 18, 22, 17, 13, 13], "latest_date": "2026-12-24", "past_date": "2026-11-24", "spread_10_2_bps": 19, "spread_10_3m_bps": 58, "shape": "Normal", "y10": {"latest": 5.04, "month_ago": 4.91, "chg_1m_bps": 13, "dates": ["11-24", "11-25", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23", "12-24"], "values": [4.91, 4.85, 4.94, 4.93, 5.06, 5.07, 5.08, 5.01, 5.01, 5.01, 4.92, 4.93, 4.88, 4.86, 4.84, 4.9, 4.99, 4.98, 5.02, 5.02, 5.03, 5.04], "latest_date": "2026-12-24", "past_date": "2026-11-24"}}, "baa": {"latest": 1.58, "month_ago": 1.59, "chg_1d_bps": 0, "chg_1m_bps": -1, "latest_date": "2026-12-23", "past_date": "2026-11-23", "dates": ["11-23", "11-24", "11-25", "11-27", "11-30", "12-01", "12-02", "12-03", "12-04", "12-07", "12-08", "12-09", "12-10", "12-11", "12-14", "12-15", "12-16", "12-17", "12-18", "12-21", "12-22", "12-23"], "values": [1.59, 1.61, 1.63, 1.56, 1.58, 1.56, 1.55, 1.52, 1.56, 1.56, 1.55, 1.57, 1.56, 1.6, 1.62, 1.65, 1.65, 1.59, 1.57, 1.56, 1.58, 1.58]}, "updated": "2026-12-26 17:22 HKT", "is_preview": false};
 
     function showView(id, btn) {
       document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
@@ -323,7 +349,7 @@
     DATA.groups.forEach(g => {
       const sec = document.createElement('div');
       sec.className = 'sec';
-      sec.innerHTML = `<span>${g.group}</span><span>日變動</span>`;
+      sec.innerHTML = `<span>${g.group}</span><span>日變動 (點/價 &amp; %)</span>`;
       mRoot.appendChild(sec);
 
       const grid = document.createElement('div');
@@ -336,7 +362,8 @@
         tile.innerHTML = `
           <div class="t-name">${item.name}</div>
           <div class="t-val">${item.display}</div>
-          <div class="t-chg ${up ? 'up' : 'down'}">${up ? '+' : ''}${item.chg_pct.toFixed(2)}%</div>
+          <div class="t-chg ${up ? 'up' : 'down'}">${item.chg_abs_str}</div>
+          <div class="t-subchg ${up ? 'up' : 'down'}">${up ? '+' : ''}${item.chg_pct.toFixed(2)}%</div>
           <div class="spark"><canvas id="${cid}"></canvas></div>
         `;
         grid.appendChild(tile);
@@ -349,7 +376,7 @@
               datasets: [{
                 data: item.values,
                 borderColor: up ? '#22c55e' : '#f43f5e',
-                borderWidth: 1.5,
+                borderWidth: 1.6,
                 pointRadius: 0,
                 tension: 0.28
               }]
@@ -403,6 +430,15 @@
       tbody.appendChild(tr);
     });
 
+    // 10Y 1-Month chart labels
+    const y10 = c.y10;
+    const y10ChgEl = document.getElementById('y10-1m-chg');
+    y10ChgEl.textContent = `1M ${bpsTxt(y10.chg_1m_bps)}`;
+    y10ChgEl.className = y10.chg_1m_bps >= 0 ? 'up' : 'down';
+    document.getElementById('y10-date-range').textContent = `${y10.past_date} → ${y10.latest_date}`;
+    document.getElementById('y10-latest').textContent = `最新 ${y10.latest.toFixed(2)}%`;
+
+    // BAA10Y labels
     const b = DATA.baa;
     const bChgEl = document.getElementById('baa-1m-chg');
     bChgEl.textContent = `1M ${bpsTxt(b.chg_1m_bps)}`;
@@ -415,7 +451,7 @@
     document.getElementById('baa-past-d').textContent = `${b.month_ago.toFixed(2)}%`;
     document.getElementById('baa-chg-d').textContent = bpsTxt(b.chg_1m_bps);
     document.getElementById('foot-note').textContent = DATA.is_preview
-      ? '預覽說明：美債曲線為 2026-12-21 財政部實數；其餘指標為版面示意數據'
+      ? '預覽說明：美債曲線及 10Y 走勢為 2026-12 財政部實數；其餘指標為版面示意數據'
       : '數據：yfinance · U.S. Treasury XML · FRED BAA10Y (T-1)';
 
     const curveDatasets = [
@@ -428,10 +464,10 @@
       options: {
         responsive: true, maintainAspectRatio: false,
         interaction: { mode: 'index', intersect: false },
-        plugins: { legend: { labels: { color: '#cbd5e1', boxWidth: 10, font: { size: 9 } } } },
+        plugins: { legend: { labels: { color: '#cbd5e1', boxWidth: 10, font: { size: 10 } } } },
         scales: {
-          x: { ticks: { color: '#94a3b8', font: { size: 9 } }, grid: { color: 'rgba(148,163,184,0.06)' } },
-          y: { ticks: { color: '#94a3b8', font: { size: 9 }, callback: v => v.toFixed(1) + '%' }, grid: { color: 'rgba(148,163,184,0.08)' } }
+          x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(148,163,184,0.06)' } },
+          y: { ticks: { color: '#94a3b8', font: { size: 10 }, callback: v => v.toFixed(1) + '%' }, grid: { color: 'rgba(148,163,184,0.08)' } }
         }
       }
     });
@@ -445,6 +481,32 @@
         scales: {
           x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } },
           y: { ticks: { color: '#94a3b8', callback: v => v.toFixed(1) + '%' }, grid: { color: 'rgba(148,163,184,0.08)' } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('y10Chart'), {
+      type: 'line',
+      data: {
+        labels: y10.dates,
+        datasets: [{
+          label: '10Y Yield (%)',
+          data: y10.values,
+          borderColor: '#2dd4bf',
+          backgroundColor: 'rgba(45,212,191,0.12)',
+          fill: true,
+          borderWidth: 2,
+          pointRadius: 1.5,
+          tension: 0.25
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#94a3b8', font: { size: 9 }, maxTicksLimit: 5 }, grid: { color: 'rgba(148,163,184,0.06)' } },
+          y: { ticks: { color: '#94a3b8', font: { size: 10 }, callback: v => v.toFixed(2) + '%' }, grid: { color: 'rgba(148,163,184,0.08)' } }
         }
       }
     });
@@ -467,8 +529,8 @@
         interaction: { mode: 'index', intersect: false },
         plugins: { legend: { display: false } },
         scales: {
-          x: { ticks: { color: '#94a3b8', font: { size: 8 }, maxTicksLimit: 5 }, grid: { color: 'rgba(148,163,184,0.06)' } },
-          y: { ticks: { color: '#94a3b8', font: { size: 9 }, callback: v => v.toFixed(2) + '%' }, grid: { color: 'rgba(148,163,184,0.08)' } }
+          x: { ticks: { color: '#94a3b8', font: { size: 9 }, maxTicksLimit: 5 }, grid: { color: 'rgba(148,163,184,0.06)' } },
+          y: { ticks: { color: '#94a3b8', font: { size: 10 }, callback: v => v.toFixed(2) + '%' }, grid: { color: 'rgba(148,163,184,0.08)' } }
         }
       }
     });
