@@ -1,0 +1,18 @@
+{
+  "name": "Macro Pulse",
+  "short_name": "Macro",
+  "description": "Mobile single-screen macro investment dashboard",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090f1d",
+  "theme_color": "#090f1d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
